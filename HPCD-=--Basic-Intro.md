@@ -1,6 +1,6 @@
 Welcome to the HPCD wiki!
 
-Our purpose is modelling Heat Pump Clothes Dryer and build up a system design program and a run time program.
+Our purpose is to model Heat Pump Clothes Dryer and build up a system design program and a run time program.
 In order to : Save your time and money !!!
 
 (1) Given a design spec for all the Heat Pump System Designer.
