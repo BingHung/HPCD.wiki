@@ -24,7 +24,7 @@
 
 ## Calculate State (Super heated, Saturation, Subcooled)
 
-### For Single Phase (Superheated region ) -> Asat
+### For Single Phase (Superheated region ) -> Asup
 
 - Qsup = mr * CprG (Trin - Ts)
 - Qsup = UA*LMTD*F
@@ -32,7 +32,20 @@
    - LMTD (function of -> Trin , Ts , Tain , Taout)
      - Tain ,Trin and Ts you are already know. 
      - If you want to get Taout , follow the concept here , Qsup = ma*Cpa(Taout-Tain) , ma = rhoa * Vfr * Afr
-   - UA  = f(noho,hi,Asat, Asat.i (Asat / (Ao/Ai)))
+   - UA  = f(noho,hi,Asup, Asup.i (Asat / (Ao/Ai)))
      - noho (previously calculate from air side)
      - hi (Visc.avg , k.avg , Pr.avg > G > ReG > f > Nu > hi)
-- If Asat < Atotal, goto Saturated Region , else condenser end up in super heated region , we have to iterate by guessing Tsat.out to get the exit state of condenser in super heated region. 
+- If Asup < Atotal, goto Saturated Region , else condenser end up in super heated region , we have to iterate by guessing Tsat.out to get the exit state of condenser in super heated region. 
+
+### For Two Phase (Saturated region) -> Asat
+
+- We apply(Shah.1979 Two phase heat transfer coefficient model) -> hL , hcm
+- First , we assume the quality is equal to 0
+- Qsat = mr * isLG * (1-x) = UA * LMTD *F (F = 0.9 usually) 
+  - for LMTD = f(Ts , Tain , Taout) -> Taout
+  - UA = f(noho, Asat, Asat.i, hcm) -> Asat
+  - If Asat > (Atotal - Asup) goto Subcooled , otherwise , iterate quality to get the exit state of condenser in saturation region
+
+### For Single Phase (Subcooled) -> Get Tsub.out
+
+- similar concept to Super heated region
