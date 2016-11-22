@@ -46,6 +46,6 @@
   - UA = f(noho, Asat, Asat.i, hcm) -> Asat
   - If Asat > (Atotal - Asup) goto Subcooled , otherwise , iterate quality to get the exit state of condenser in saturation region
 
-### For Single Phase (Subcooled) -> Get Tsub.out
+### For Single Phase (Subcooled region) -> Get Tsub.out
 
 - similar concept to Super heated region
