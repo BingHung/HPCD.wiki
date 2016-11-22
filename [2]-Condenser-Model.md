@@ -1,4 +1,4 @@
-# Calculate ho (Air Side , Heat Transfer Coefficient)
+## Calculate ho (Air Side , Heat Transfer Coefficient)
 
 - Select Fin Equations (depend on Row Numbers and Fin Type ) 
  - Plain Fin > (Wang et al.2000c)
@@ -15,4 +15,24 @@
 
 - Select XL (depend on Inline or Staggered tube arrangement)
 
+## Input (Initial Conditions)
+
 - Apply LMTD method to design the HX 
+- Refrigerant Input State (Psat.cond , Tsup)
+- Air Input State (The Air outlet of the evaporator , moist air ??)
+- Geometry input (HX > Width, Height, Number of Rows, Fin thickness, Fin pitch, Transverse fin pitch, Longitudinal fin pitch, collar diameter, inner diameter , tube thickness...)
+
+## Calculate State (Super heated, Saturation, Subcooled)
+
+### For Single Phase (Superheated region ) -> Asat
+
+- Qsup = mr * CprG (Trin - Ts)
+- Qsup = UA*LMTD*F
+   - F (depend on the flow type , parallel, counter ...), but usually F ~ 0.9 -> 1.0
+   - LMTD (function of -> Trin , Ts , Tain , Taout)
+     - Tain ,Trin and Ts you are already know. 
+     - If you want to get Taout , follow the concept here , Qsup = ma*Cpa(Taout-Tain) , ma = rhoa * Vfr * Afr
+   - UA  = f(noho,hi,Asat, Asat.i (Asat / (Ao/Ai)))
+     - noho (previously calculate from air side)
+     - hi (Visc.avg , k.avg , Pr.avg > G > ReG > f > Nu > hi)
+- If Asat < Atotal, goto Saturated Region , else condenser end up in super heated region , we have to iterate by guessing Tsat.out to get the exit state of condenser in super heated region. 
