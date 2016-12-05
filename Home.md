@@ -15,7 +15,7 @@ Evap => Two Phase (air-inlet , moist air) , Saturated Region (air-inlet , select
 Evap Air outlet => (A1T1 + A2T2) / (A) 
 
 Same procedure apply in Condensor model 
-# Extra question => How to calculate "air mass flow rate" ??
+Extra question => How to calculate "air mass flow rate" ??
 
 
  
